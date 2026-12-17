@@ -1,0 +1,33 @@
+---
+title: Memory before every turn
+description: Priming is a proposed open protocol for the memory an AI agent reads before it thinks.
+sidebar:
+  label: Overview
+---
+
+{/* The site's home page. scripts/sync-docs.mjs copies it to content/index.mdx. */}
+
+Before every model turn, the harness an agent runs in asks a memory server one question: what should the model know, here, for these people? The server answers with memory in three layers, as text ready for the prompt. It promises that every memory in the answer is one that every reader of the reply may already see.
+
+<CardGroup cols={2}>
+  <Card title="Read the spec" href="/spec" icon="file-text">
+    Draft 0.6: the request, the answer, the memory block and the promises.
+  </Card>
+  <Card title="Implement it" href="/implementing" icon="wrench">
+    A short path for a memory server or an agent harness.
+  </Card>
+</CardGroup>
+
+## Three layers, because memory changes at three speeds
+
+- **Standing:** who the agent is and what it must not forget. The same for every event, so a harness can cache it.
+- **Cued:** what the event brings to mind.
+- **Recent:** what the agent did lately and what falls due soon.
+
+## Memory, not the harness, decides who may read
+
+A reply is read by everyone in the channel it goes to. Only the memory server knows who that is and what each of them may see, so the server filters before anything is chosen, and the harness can't ask for more.
+
+## Status
+
+Draft 0.6, published by Textor and not yet submitted to any standards body. [Mordant](https://github.com/TextorHQ/mordant) is the first server that implements it. Anything may change before 1.0, and changes are proposed [on GitHub](https://github.com/TextorHQ/priming/discussions).
